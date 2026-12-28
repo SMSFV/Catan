@@ -1,5 +1,5 @@
 ﻿using System;
-namespace catan.core
+namespace Catan.Core
 {
     public class Game   
     {

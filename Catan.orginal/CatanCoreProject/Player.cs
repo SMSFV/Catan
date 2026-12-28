@@ -1,6 +1,7 @@
 ﻿using Catan.Core;
+using System.Text;
 
-namespace catan.core
+namespace Catan.Core
 {
     public class Player
     {
@@ -38,7 +39,7 @@ namespace catan.core
             Points++;
         }
 
-        public void AddResource(ResourceType type, int amount)
+        public void AddResource(ResourceType type, int amount)  //increasses the amount of resources type a player have
         {
             if (amount <= 0)
                 throw new ArgumentException("Invalid amount of resource(must be larger than 0)");
@@ -61,7 +62,7 @@ namespace catan.core
         }
 
 
-        public void RemoveResource(ResourceType type, int amount)
+        public void RemoveResource(ResourceType type, int amount) //Decrease the number of resources type that a player has
         {
             if (amount <= 0)
                 throw new ArgumentException("Invalid amount of resource(must be larger than 0)");
@@ -98,7 +99,7 @@ namespace catan.core
 
         }
 
-        public int GetResourceAmount(ResourceType type)
+        public int GetResourceAmount(ResourceType type) //Shows how many of ResourceType a player have
         {
             switch (type)
             {
@@ -117,9 +118,9 @@ namespace catan.core
 
         }
 
-        public bool HasReesource(ResourceType type, int amount)
+        public bool HasResource(ResourceType type, int amount)  //check whether a player has this amount of resources type or not
         {
-            if (amount < 0)
+            if (amount <= 0)
                 throw new ArgumentException("Invalid amount of resources(must be larger than 0");
 
             if (amount <= GetResourceAmount(type))
@@ -128,14 +129,135 @@ namespace catan.core
                 return false;
         }
 
-        public bool CanSpendResource(Dictionary<ResourceType, int> cost)
+        public bool TrySpendResource(Dictionary<ResourceType, int> cost)    // first check and then spend a amount of resources a player has to built things
         {
-            foreach(KeyValuePair<ResourceType, int> item in cost)
+            if (cost == null) throw new ArgumentNullException("Invalid argument (Null)");
+            
+            foreach (KeyValuePair<ResourceType, int> item in cost)
             {
-                if (!HasReesource(item.Key, item.Value))
+                if (!HasResource(item.Key, item.Value))
                     return false;
+            }
+            foreach (KeyValuePair<ResourceType, int> item in cost)
+            {
+                RemoveResource(item.Key, item.Value);
             }
             return true;
         }
+
+        public bool HasBuildingPart(BuildingPartType type, int amount)  //checks if players has a number of a building part type
+        {
+            if (amount <= 0)
+                throw new ArgumentException("Invalid amount of building type(must be larger than 0");
+
+            switch (type)
+            {
+                case BuildingPartType.Road:
+                    if (Road_Parts >= amount)
+                        return true;
+                    break;
+
+                case BuildingPartType.Village:
+                    if (Village_Parts >= amount)
+                        return true;
+                    break;
+
+                case BuildingPartType.City:
+                    if (City_Parts >= amount)
+                        return true;
+                    break;
+
+                default:
+                    throw new ArgumentException("Invalid Building type(Road , Village , City");
+            }
+
+            return false;
+        }
+
+        public void RemoveBuildingParts (BuildingPartType type, int amount) //decrease the amount of building part type a player has
+        {
+            if (amount <= 0)
+                throw new ArgumentException("Invalid amount of Building type(must be larger than 0");
+
+            if (!HasBuildingPart(type, amount))
+                throw new InvalidOperationException("Not enough building part");
+
+            switch (type)
+            {
+                case BuildingPartType.Road:
+                    Road_Parts -= amount;
+                    break;
+
+                case BuildingPartType.Village:
+                    Village_Parts -= amount;
+                    break;
+
+                case BuildingPartType.City:
+                    City_Parts -= amount;
+                    break;
+
+                default:
+                    throw new ArgumentException("Invalid Building type(Road , Village , City");
+            }
+        }
+        
+        public void AddBuildingParts(BuildingPartType type, int amount) //increase the amount of building part type a player has
+        {
+            if (amount <= 0)
+                throw new ArgumentException("Invalid amount of Building type(must be larger than 0");
+
+            switch (type)
+            {
+                case BuildingPartType.Road:
+                    if (Road_Parts >= 15)
+                        throw new InvalidOperationException("Player reached the max amount of building part type (15)");
+                    
+                    Road_Parts += amount;
+                    break;
+
+                case BuildingPartType.Village:
+                    if (Road_Parts >= 5)
+                        throw new InvalidOperationException("Player reached the max amount of building part type (5)");
+                    
+                    Village_Parts += amount;
+                    break;
+
+                case BuildingPartType.City:
+                    if (Road_Parts >= 4)
+                        throw new InvalidOperationException("Player reached the max amount of building part type (4)");
+                    
+                    City_Parts += amount;
+                    break;
+
+                default:
+                    throw new ArgumentException("Invalid Building type(Road , Village , City");
+            }
+        }
+
+        public bool TrySpendBuildingParts(Dictionary<BuildingPartType , int > cost)
+        {   
+            if (cost == null) throw new ArgumentNullException("Invalid argument (Null)");
+            
+            foreach(KeyValuePair<BuildingPartType, int> item in cost)
+            {
+                if (!HasBuildingPart(item.Key, item.Value))
+                    return false;
+            }
+            foreach(KeyValuePair<BuildingPartType , int> item in cost)
+            {
+                RemoveBuildingParts(item.Key, item.Value);
+            }
+            return true;
+        }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     }
 }

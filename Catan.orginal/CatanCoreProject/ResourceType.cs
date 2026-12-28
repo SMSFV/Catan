@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
+using Catan.Core;
 namespace Catan.Core
 {
     public enum ResourceType
@@ -13,5 +13,12 @@ namespace Catan.Core
         Ore,
         Road_parts,
         Village_parts
+    }
+
+    public enum BuildingPartType
+    {
+        Road,
+        Village,
+        City
     }
 }
