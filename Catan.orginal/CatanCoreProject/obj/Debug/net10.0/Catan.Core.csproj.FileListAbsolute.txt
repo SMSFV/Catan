@@ -1,0 +1,12 @@
+D:\Colleague\C#\CatanCoreProject\bin\Debug\net10.0\Catan.Core.deps.json
+D:\Colleague\C#\CatanCoreProject\bin\Debug\net10.0\Catan.Core.dll
+D:\Colleague\C#\CatanCoreProject\bin\Debug\net10.0\Catan.Core.pdb
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\Catan.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\Catan.Core.AssemblyInfoInputs.cache
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\Catan.Core.AssemblyInfo.cs
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\Catan.Core.csproj.CoreCompileInputs.cache
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\Catan.Core.dll
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\refint\Catan.Core.dll
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\Catan.Core.pdb
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\ref\Catan.Core.dll
+D:\Colleague\C#\CatanCoreProject\obj\Debug\net10.0\Catan.Core.csproj.Up2Date
