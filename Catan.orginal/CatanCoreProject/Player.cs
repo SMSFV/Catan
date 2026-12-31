@@ -39,21 +39,21 @@ namespace Catan.Core
             Points++;
         }
 
-        public void AddResource(ResourceType type, int amount)  //increasses the amount of resources type a player have
+        public void AddResource(Enum type, int amount)  //increasses the amount of resources type a player have
         {
             if (amount <= 0)
                 throw new ArgumentException("Invalid amount of resource(must be larger than 0)");
             switch (type)
             {
-                case ResourceType.Wool:
+                case Enum.Wool:
                     Wool += amount; break;
-                case ResourceType.Wood:
+                case Enum.Wood:
                     Wood += amount; break;
-                case ResourceType.Ore:
+                case Enum.Ore:
                     Ore += amount; break;
-                case ResourceType.Brick:
+                case Enum.Brick:
                     Brick += amount; break;
-                case ResourceType.Wheat:
+                case Enum.Wheat:
                     Wheat += amount; break;
                 default:
                     throw new ArgumentException("Invalid resource type");
@@ -62,33 +62,33 @@ namespace Catan.Core
         }
 
 
-        public void RemoveResource(ResourceType type, int amount) //Decrease the number of resources type that a player has
+        public void RemoveResource(Enum type, int amount) //Decrease the number of resources type that a player has
         {
             if (amount <= 0)
                 throw new ArgumentException("Invalid amount of resource(must be larger than 0)");
             switch (type)
             {
-                case ResourceType.Wool:
+                case Enum.Wool:
                     if (Wool < amount)
                         throw new InvalidOperationException("Not enough Wool");
                     Wool -= amount; break;
 
-                case ResourceType.Wood:
+                case Enum.Wood:
                     if (Wood < amount)
                         throw new InvalidOperationException("Not enough Wood");
                     Wood -= amount; break;
 
-                case ResourceType.Ore:
+                case Enum.Ore:
                     if (Ore < amount)
                         throw new InvalidOperationException("Not enough Ore");
                     Ore -= amount; break;
 
-                case ResourceType.Brick:
+                case Enum.Brick:
                     if (Brick < amount)
                         throw new InvalidOperationException("Not enough Brick");
                     Brick -= amount; break;
 
-                case ResourceType.Wheat:
+                case Enum.Wheat:
                     if (Wheat < amount)
                         throw new InvalidOperationException("Not enough Wheat");
                     Wheat -= amount; break;
@@ -99,26 +99,26 @@ namespace Catan.Core
 
         }
 
-        public int GetResourceAmount(ResourceType type) //Shows how many of ResourceType a player have
+        public int GetResourceAmount(Enum type) //Shows how many of ResourceType a player have
         {
             switch (type)
             {
-                case ResourceType.Wool:
+                case Enum.Wool:
                     return Wool;
-                case ResourceType.Wood:
+                case Enum.Wood:
                     return Wood;
-                case ResourceType.Wheat:
+                case Enum.Wheat:
                     return Wheat;
-                case ResourceType.Brick:
+                case Enum.Brick:
                     return Brick;
-                case ResourceType.Ore:
+                case Enum.Ore:
                     return Ore;
                 default: throw new ArgumentException("Invalid Resource Type");
             }
 
         }
 
-        public bool HasResource(ResourceType type, int amount)  //check whether a player has this amount of resources type or not
+        public bool HasResource(Enum type, int amount)  //check whether a player has this amount of resources type or not
         {
             if (amount <= 0)
                 throw new ArgumentException("Invalid amount of resources(must be larger than 0");
@@ -129,16 +129,16 @@ namespace Catan.Core
                 return false;
         }
 
-        public bool TrySpendResource(Dictionary<ResourceType, int> cost)    // first check and then spend a amount of resources a player has to built things
+        public bool TrySpendResource(Dictionary<Enum, int> cost)    // first check and then spend a amount of resources a player has to built things
         {
             if (cost == null) throw new ArgumentNullException("Invalid argument (Null)");
             
-            foreach (KeyValuePair<ResourceType, int> item in cost)
+            foreach (KeyValuePair<Enum, int> item in cost)
             {
                 if (!HasResource(item.Key, item.Value))
                     return false;
             }
-            foreach (KeyValuePair<ResourceType, int> item in cost)
+            foreach (KeyValuePair<Enum, int> item in cost)
             {
                 RemoveResource(item.Key, item.Value);
             }
