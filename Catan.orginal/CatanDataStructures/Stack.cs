@@ -7,7 +7,7 @@ namespace Catan.DataStructures
     public class Stack<T>
     {
         private T[] Values {  get; set; }
-        private int Top { get; set; }
+        private int Top { get; set; }   //+1 index of the top item
 
         public Stack() 
         {
