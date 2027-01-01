@@ -8,7 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CatanCoreProject\Catan.Core.csproj" />
+    <ProjectReferencDataStructurese Include="..\CatanCoreProject\Catan.Core.csproj" />
+    <ProjectReference Include="..\CatanCoreProject\catan.core.csproj" />
+    <ProjectReference Include="..\CatanDataStructures\Catan.DataStructures.csproj" />
   </ItemGroup>
 
 </Project>

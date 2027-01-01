@@ -4,7 +4,7 @@ using System.Text;
 using Catan.Core;
 namespace Catan.Core
 {
-    public enum Enum
+    public enum Resources
     {
         Wool,
         Wood,

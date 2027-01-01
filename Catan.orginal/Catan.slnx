@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Catan.ConsolTest/Catan.ConsolTest.csproj" />
+  <Project Path="CatanCoreProject/catan.core.csproj" />
+  <Project Path="CatanDataStructures/Catan.DataStructures.csproj" Id="dfc8e3e8-702d-4387-9be4-c27d27fa2290" />
+</Solution>
